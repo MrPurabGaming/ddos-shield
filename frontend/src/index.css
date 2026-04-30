@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-black text-white;
+    font-family: 'Inter', sans-serif;
+  }
+  body {
+    @apply bg-neutral-950 text-neutral-100 antialiased;
+  }
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-500 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-neutral-900/40 backdrop-blur-xl border border-white/10 rounded-xl;
+  }
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/5 rounded-lg;
+  }
+  .neon-border {
+    @apply border border-cyber-400/30 shadow-[0_0_15px_rgba(0,243,255,0.1)];
+  }
+  .neon-text {
+    @apply text-cyber-400 drop-shadow-[0_0_8px_rgba(0,243,255,0.5)];
+  }
+  .neon-glow {
+    box-shadow: 0 0 5px rgba(0, 243, 255, 0.2), 0 0 20px rgba(0, 243, 255, 0.1);
+  }
+  .neon-glow-red {
+    box-shadow: 0 0 5px rgba(255, 0, 60, 0.2), 0 0 20px rgba(255, 0, 60, 0.1);
+  }
+  .neon-glow-green {
+    box-shadow: 0 0 5px rgba(57, 255, 20, 0.2), 0 0 20px rgba(57, 255, 20, 0.1);
+  }
+  .scan-line::after {
+    content: '';
+    @apply absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-cyber-400/50 to-transparent animate-scan;
+  }
+}

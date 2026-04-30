@@ -1,0 +1,20 @@
+{
+  "general": {
+    "siteName": "DDoS Shield",
+    "maxRequestsPerMinute": 1000,
+    "blockDuration": 3600,
+    "enableLogging": true
+  },
+  "security": {
+    "enableFirewall": true,
+    "enableGeoBlocking": false,
+    "blockedCountries": "",
+    "maxFailedAttempts": 5
+  },
+  "notifications": {
+    "enableEmailAlerts": true,
+    "alertEmail": "",
+    "alertThreshold": 100,
+    "enableSlack": false
+  }
+}
