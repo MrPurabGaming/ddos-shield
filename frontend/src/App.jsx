@@ -12,6 +12,7 @@ import Analytics from './pages/Analytics.jsx';
 import Settings from './pages/Settings.jsx';
 import IPManager from './pages/IPManager.jsx';
 import Logs from './pages/Logs.jsx';
+import VPSMonitor from './pages/VPSMonitor.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 function App() {
@@ -127,6 +128,14 @@ function App() {
               element={
                 <ProtectedRoute user={user}>
                   <Logs />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/vps-monitor"
+              element={
+                <ProtectedRoute user={user}>
+                  <VPSMonitor />
                 </ProtectedRoute>
               }
             />
