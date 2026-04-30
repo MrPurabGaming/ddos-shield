@@ -8,6 +8,7 @@ const firewall = require('../core/firewall');
 const detector = require('../core/detector');
 const analyzer = require('../core/analyzer');
 const aiEngine = require('../core/aiEngine');
+const vpsService = require('../services/vps.service');
 
 router.use(authenticate);
 router.use(requireRole('admin'));
@@ -293,6 +294,31 @@ router.get('/settings', async (req, res) => {
         notifications: { enableEmailAlerts: true, alertEmail: '', alertThreshold: 100, enableSlack: false },
       },
     });
+  }
+});
+
+router.get('/vps-stats', async (req, res) => {
+  try {
+    const [vpsStats, connections, networkStats] = await Promise.all([
+      vpsService.getVPSStats(),
+      vpsService.getActiveConnections(),
+      vpsService.getNetworkStats(),
+    ]);
+    res.json({
+      success: true,
+      data: { vps: vpsStats, connections, network: networkStats },
+    });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+router.get('/connections', async (req, res) => {
+  try {
+    const connections = await vpsService.getActiveConnections();
+    res.json({ success: true, data: connections });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 

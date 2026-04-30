@@ -10,6 +10,7 @@ function Navbar({ socketConnected, user, onLogout }) {
     { path: '/', label: 'Dashboard', icon: '📊' },
     { path: '/attacks', label: 'Attacks', icon: '🛡️' },
     { path: '/ip-manager', label: 'IP Manager', icon: '🔒' },
+    { path: '/vps-monitor', label: 'VPS Monitor', icon: '🖥️' },
     { path: '/logs', label: 'Logs', icon: '📋' },
     { path: '/analytics', label: 'Analytics', icon: '📈' },
     { path: '/settings', label: 'Settings', icon: '⚙️' },

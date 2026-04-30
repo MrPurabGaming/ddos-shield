@@ -5,6 +5,7 @@ const aiEngine = require('../core/aiEngine');
 const geoService = require('../services/geo.service');
 const firewall = require('../core/firewall');
 const ipService = require('../services/ip.service');
+const vpsService = require('../services/vps.service');
 
 let io = null;
 let detectionInterval = null;
@@ -138,6 +139,8 @@ async function startDetectionLoop() {
       const geoData = geoService.aggregateByCountry(ipData);
       const aiGlobal = aiEngine.analyzeGlobal(settings);
 
+      const vpsStats = await vpsService.getVPSStats().catch(() => null);
+
       const payload = {
         stats: globalStats,
         connections: stats,
@@ -145,6 +148,7 @@ async function startDetectionLoop() {
         geo: geoData,
         ai: aiGlobal,
         blockedCount,
+        vps: vpsStats,
         timestamp: Date.now(),
       };
 
